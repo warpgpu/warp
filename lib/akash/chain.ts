@@ -51,6 +51,10 @@ export interface ChainState {
   providerUsdPerHour?: number;
 }
 
+// The SSH setup's start command. It is a fixed string: the renter's public key
+// reaches the container only as the AUTHORIZED_KEY environment variable and is
+// written with printf "%s" inside double quotes, so the shell never runs it as
+// code. The key itself must also match SSH_KEY_RE in lib/setups.ts.
 const SSH_BOOT =
   'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq openssh-server >/dev/null && mkdir -p /run/sshd /root/.ssh && chmod 700 /root/.ssh && printf "%s\\n" "$AUTHORIZED_KEY" > /root/.ssh/authorized_keys && chmod 600 /root/.ssh/authorized_keys && exec /usr/sbin/sshd -D -o PasswordAuthentication=no -o PermitRootLogin=prohibit-password';
 
