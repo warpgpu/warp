@@ -1,6 +1,6 @@
 "use client";
 // Home: one camera path down the warp tunnel. Each section is a scroll station
-// (data-st) that the scene follows. Port of design/opt-1-tunnel/index.html.
+// (data-st) that the scene follows. Built from the tunnel design prototype.
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";

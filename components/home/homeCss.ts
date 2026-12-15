@@ -1,4 +1,4 @@
-// Home page styles, ported from design/opt-1-tunnel/index.html.
+// Home page styles, from the tunnel design prototype.
 export const HOME_CSS = `
 .home-scrim{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .8s;
   background:linear-gradient(90deg,rgba(12,12,12,.9) 0%,rgba(12,12,12,.72) 30%,rgba(12,12,12,0) 58%)}
