@@ -1,4 +1,4 @@
-// The warp tunnel. Port of design/opt-1-tunnel/index.html (makeScene).
+// The warp tunnel. Three.js scene: rings, market signs and bloom.
 // "home" is the full scene with the GPU card, stations and post effects.
 // "backdrop" is the tunnel and star field only, slow, for other pages.
 import * as THREE from "three";
