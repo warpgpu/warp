@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Warp">
+  <title>Warp</title>
+  <!-- Warp mark, 32-unit grid. One-point perspective: four long diagonal wedges are the tunnel edges,
+       four short wedges are light streaks, all widening toward the viewer; the square is the GPU die at the vanishing point. -->
+  <path fill="#FC4F00" d="M16.5 9.8L18.3 1.4L13.7 1.4L15.5 9.8ZM21.3 11.4L31.91 4.76L27.24 0.09L20.6 10.7ZM22.2 16.5L30.6 18.3L30.6 13.7L22.2 15.5ZM20.6 21.3L27.24 31.91L31.91 27.24L21.3 20.6ZM15.5 22.2L13.7 30.6L18.3 30.6L16.5 22.2ZM10.7 20.6L0.09 27.24L4.76 31.91L11.4 21.3ZM9.8 15.5L1.4 13.7L1.4 18.3L9.8 16.5ZM11.4 10.7L4.76 0.09L0.09 4.76L10.7 11.4ZM12.4 12.4h7.2v7.2h-7.2z"/>
+</svg>
