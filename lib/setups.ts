@@ -21,7 +21,7 @@ export const SETUPS: Setup[] = [
 export const setupById = (id: string) => SETUPS.find((s) => s.id === id) ?? null;
 
 const IMAGE_RE = /^[a-z0-9]+([._\/-][a-z0-9]+)*(:[A-Za-z0-9._-]{1,128})?(@sha256:[a-f0-9]{64})?$/;
-const SSH_KEY_RE = /^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp256|ecdsa-sha2-nistp384|ecdsa-sha2-nistp521) [A-Za-z0-9+\/=]{40,800}( [^\n\r]{0,100})?$/;
+const SSH_KEY_RE = /^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp256|ecdsa-sha2-nistp384|ecdsa-sha2-nistp521) [A-Za-z0-9+\/=]{40,800}( [A-Za-z0-9@._+:-]{1,100})?$/;
 
 export function validImage(image: string): boolean {
   return image.length <= 200 && IMAGE_RE.test(image.replace(/^(docker\.io|ghcr\.io|quay\.io|lscr\.io|nvcr\.io)\//, "x/"));
