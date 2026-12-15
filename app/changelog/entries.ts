@@ -14,12 +14,12 @@ export interface ChangelogEntry {
 }
 
 export const ENTRIES: ChangelogEntry[] = [
-  { id: "site", date: "2026-12-15", pr: "" },
-  { id: "mcp", date: "2026-12-15", pr: "" },
-  { id: "orders", date: "2026-12-15", pr: "" },
-  { id: "market", date: "2026-12-15", pr: "" },
-  { id: "akash", date: "2026-12-15", pr: "" },
-  { id: "topups", date: "2026-12-15", pr: "" },
-  { id: "signin", date: "2026-12-15", pr: "" },
-  { id: "money", date: "2026-12-15", pr: "" },
+  { id: "site", date: "2026-12-15", pr: "8" },
+  { id: "mcp", date: "2026-12-15", pr: "7" },
+  { id: "orders", date: "2026-12-15", pr: "6" },
+  { id: "market", date: "2026-12-15", pr: "5" },
+  { id: "akash", date: "2026-12-15", pr: "4" },
+  { id: "topups", date: "2026-12-15", pr: "3" },
+  { id: "signin", date: "2026-12-15", pr: "2" },
+  { id: "money", date: "2026-12-15", pr: "1" },
 ];
