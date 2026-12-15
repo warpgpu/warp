@@ -1,0 +1,19 @@
+# Front Caddy site file (career-workspace-prod-caddy-1 imports /opt/caddy-sites/*.caddy).
+# Installed as /opt/caddy-sites/warp.caddy by ops/server-up.sh. The front Caddy joins warp-front at 172.31.110.2.
+warp.2-24-46-80.sslip.io {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		-Server
+		-X-Powered-By
+	}
+	# The sweep is for the cron container only.
+	@sweep path /api/sweep
+	respond @sweep 404
+	request_body {
+		max_size 256KB
+	}
+	reverse_proxy 172.31.110.11:3000
+}

@@ -1,0 +1,67 @@
+# Warp on the shared VPS, compose project `warp` in /opt/warp.
+# Network warp-front 172.31.110.0/24: web .11, db .12, cron .13; the front Caddy joins at .2.
+# No port is published on the host.
+name: warp
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: warp
+      POSTGRES_DB: warp
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+    volumes:
+      - pg:/var/lib/postgresql/data
+      - /opt/warp/state/pg_password:/run/secrets/pg_password:ro
+    networks:
+      front: { ipv4_address: 172.31.110.12 }
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warp -d warp"]
+      interval: 10s
+      retries: 10
+    logging: *logging
+
+  web:
+    image: warp-web:latest
+    pull_policy: never
+    restart: unless-stopped
+    env_file: [/opt/warp/.env]
+    depends_on:
+      db: { condition: service_healthy }
+    networks:
+      front: { ipv4_address: 172.31.110.11 }
+    mem_limit: 512m
+    cpus: 1.0
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging: *logging
+
+  # The sweep: every minute, bill running machines to the second and stop the ones at a limit.
+  # Keep it under SWEEP_HORIZON_S in lib/machines.ts: a machine may run unbilled until the next sweep.
+  cron:
+    image: curlimages/curl:8.11.1
+    restart: unless-stopped
+    env_file: [/opt/warp/.env]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - 'while true; do curl -fsS -m 120 -X POST -H "x-sweep-secret: $$SWEEP_SECRET" http://172.31.110.11:3000/api/sweep > /dev/null || echo "sweep failed $$(date)"; sleep 60; done'
+    depends_on: [web]
+    networks:
+      front: { ipv4_address: 172.31.110.13 }
+    mem_limit: 32m
+    logging: *logging
+
+volumes:
+  pg: {}
+
+networks:
+  front:
+    name: warp-front
+    ipam:
+      config: [{ subnet: 172.31.110.0/24 }]
